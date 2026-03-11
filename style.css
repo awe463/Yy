@@ -1,0 +1,359 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 全局容器微调 */
+.site-header .container { display:flex; flex-direction:column; align-items:center; gap:6px; }
+
+/* Hero 风格化 */
+.site-header {
+    background: linear-gradient(90deg, #ff6b6b 0%, #ffb56b 50%, #ffd166 100%);
+    padding: 36px 20px;
+    margin-bottom: 26px;
+    border-radius: 14px;
+}
+
+.site-header h1 { font-size: 2.2rem; letter-spacing: 1px; }
+.site-header .subtitle { font-size: 1rem; opacity: 0.95; }
+
+/* CTA 按钮组 */
+.controls a.btn-primary, .controls a.btn-secondary {
+    margin-left: 8px;
+}
+
+/* AR 覆盖层与提示 */
+.ar-scene { position: relative; }
+.ar-overlay {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    backdrop-filter: blur(4px);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    z-index: 20;
+}
+
+.badge { background: rgba(255,255,255,0.12); padding:6px 10px; border-radius:8px; font-weight:700; }
+
+/* Loader */
+.ar-loader { position:absolute; right:16px; top:16px; z-index:20; display:flex; gap:8px; align-items:center; }
+.spinner { width:18px; height:18px; border-radius:50%; border:3px solid rgba(255,255,255,0.25); border-top-color: #fff; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* mascot highlight */
+a-entity.interactive { cursor: pointer; }
+
+/* 小屏幕优化 */
+@media (max-width: 600px) {
+    .site-header h1 { font-size: 1.4rem; }
+    .ar-viewer { min-height: 360px; }
+    .demo-placeholder { height: 360px; }
+}
+
+/* 头部样式 */
+header {
+    text-align: center;
+    padding: 30px 0;
+    background: linear-gradient(to right, #d32f2f, #1976d2);
+    color: white;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* 介绍部分 */
+.intro-section {
+    margin-bottom: 30px;
+}
+
+.intro-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.intro-card h2 {
+    color: #1976d2;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.feature {
+    flex: 1;
+    min-width: 250px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+}
+
+.feature i {
+    font-size: 2.5rem;
+    color: #d32f2f;
+    margin-bottom: 15px;
+}
+
+/* AR区域 */
+.ar-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.instructions, .ar-viewer {
+    flex: 1;
+    min-width: 300px;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.instructions h2, .demo-section h2 {
+    color: #1976d2;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.instructions ol {
+    margin-left: 20px;
+    margin-bottom: 25px;
+}
+
+.instructions li {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+}
+
+/* 识别图样式 */
+.marker-container {
+    background: #f0f7ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.marker-img {
+    width: 250px;
+    height: 250px;
+    background: white;
+    margin: 0 auto 15px;
+    border: 3px dashed #1976d2;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.marker-content {
+    text-align: center;
+}
+
+.marker-logo {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #d32f2f;
+    margin: 5px;
+}
+
+.marker-line {
+    width: 80%;
+    height: 5px;
+    background: #1976d2;
+    margin: 10px auto;
+}
+
+/* 按钮样式 */
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    margin-right: 15px;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #d32f2f, #ff5252);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(to right, #b71c1c, #d32f2f);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 14px rgba(211, 47, 47, 0.2);
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #e0e0e0;
+    transform: translateY(-3px);
+}
+
+/* AR视图区域 */
+.ar-viewer {
+    position: relative;
+    min-height: 500px;
+    overflow: hidden;
+}
+
+#arScene {
+    width: 100%;
+    height: 500px;
+    display: none;
+}
+
+.demo-placeholder {
+    width: 100%;
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 10px;
+    color: #6c757d;
+}
+
+.demo-placeholder i {
+    font-size: 5rem;
+    color: #1976d2;
+    margin-bottom: 20px;
+}
+
+/* 3D模型预览 */
+.demo-section {
+    margin-bottom: 30px;
+}
+
+.models-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.model-card {
+    flex: 1;
+    min-width: 200px;
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s;
+}
+
+.model-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.model-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #1976d2, #2196f3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+}
+
+.model-icon i {
+    font-size: 2.5rem;
+    color: white;
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #1a237e;
+    color: white;
+    border-radius: 15px;
+    margin-top: 30px;
+}
+
+.tech-stack {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .ar-section {
+        flex-direction: column;
+    }
+    
+    .features, .models-preview {
+        flex-direction: column;
+    }
+    
+    header h1 {
+        font-size: 1.8rem;
+    }
+}
+
+.controls {
+    margin-top: 12px;
+}
+
+.hidden { display: none !important; }

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AR 识别图与二维码生成器</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { padding: 20px; font-family: 'Microsoft YaHei', sans-serif; }
+        .wrap { max-width:800px; margin:0 auto; }
+        .marker-print { display:flex; gap:20px; flex-wrap:wrap; align-items:center; }
+        .marker-card { background:#fff; padding:15px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+        .marker-card img { width:300px; height:300px; display:block; }
+        .controls { margin-top:20px; display:flex; gap:10px; align-items:center; }
+        #qrcode { margin-top:10px; }
+        .hint { margin-top:10px; color:#666; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h1>AR 识别图（打印） 与 二维码生成器</h1>
+    <p>说明：先在电脑上按下面步骤启动本项目的本地服务器，然后在此页面填写手机可访问的 URL（例如：<code>http://192.168.1.100:8000/index.html</code>），生成二维码后用手机扫码打开。</p>
+
+    <div class="marker-print">
+        <div class="marker-card">
+            <h3>标准 HIRO Marker（用于 AR.js 的 preset="hiro"）</h3>
+            <!-- 使用内嵌 SVG 作为可视化展示，确保在无法加载远程图片时仍可看到标记示意 -->
+            <svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="300" height="300" fill="#fff" stroke="#000" stroke-width="6"/>
+                <rect x="14" y="14" width="272" height="272" fill="#000"/>
+                <rect x="36" y="36" width="228" height="228" fill="#fff"/>
+                <rect x="72" y="72" width="156" height="156" fill="#000"/>
+                <rect x="96" y="96" width="108" height="108" fill="#fff"/>
+            </svg>
+            <p class="hint">打印并将摄像头对准此图（或使用标准 hiro 图样）。若需离线可识别的原始 hiro.png，我可以把图片下载到仓库并改为本地引用。</p>
+            <p class="hint">下载标准 hiro pattern：
+                <a href="https://raw.githubusercontent.com/AR-js-org/AR.js/master/three.js/examples/marker-training/examples/pattern-marker/hiro.patt" target="_blank" rel="noopener">hiro.patt</a>
+                • 若需 hiro 图像（用于打印），可右键保存示例图片或从网络搜索 "hiro marker"。</p>
+        </div>
+
+        <div class="marker-card">
+            <h3>自制识别图（仅用于视觉参考）</h3>
+            <svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                <rect width="300" height="300" fill="#fff" stroke="#1976d2" stroke-width="6" rx="12"/>
+                <text x="50%" y="38%" text-anchor="middle" font-size="48" fill="#d32f2f" font-weight="700">五四</text>
+                <text x="50%" y="62%" text-anchor="middle" font-size="36" fill="#1976d2">运动会</text>
+                <rect x="25" y="250" width="250" height="20" fill="#1976d2"/>
+            </svg>
+            <p class="hint">提示：AR.js 使用 pattern/preset 识别，建议使用标准 HIRO 或 pattern 文件。</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <h2>生成二维码（手机扫码访问）</h2>
+    <div>
+        <label for="url">要生成二维码的网址：</label>
+        <input id="url" type="text" style="width:60%" placeholder="http://192.168.x.x:8000/index.html">
+        <div class="controls">
+            <button id="gen">生成二维码</button>
+            <button id="download" disabled>下载二维码(PNG)</button>
+        </div>
+        <div id="qrcode"></div>
+        <p class="hint">如果您不确定本机 IP，请在 Windows 上打开命令提示符并运行 <code>ipconfig</code>，找到无线/有线网卡的 IPv4 地址，然后将端口与启动的服务器端口一起填入。</p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const genBtn = document.getElementById('gen');
+        const dlBtn = document.getElementById('download');
+        const urlInput = document.getElementById('url');
+        const qrcodeDiv = document.getElementById('qrcode');
+        let qr;
+
+        genBtn.addEventListener('click', () => {
+            const url = urlInput.value.trim();
+            if (!url) { alert('请填写要生成二维码的网址'); return; }
+            qrcodeDiv.innerHTML = '';
+            qr = new QRCode(qrcodeDiv, { text: url, width: 200, height: 200 });
+            dlBtn.disabled = false;
+        });
+
+        dlBtn.addEventListener('click', () => {
+            // 尝试从 img 或 canvas 获取 dataURL
+            const img = qrcodeDiv.querySelector('img');
+            if (img) {
+                const a = document.createElement('a');
+                a.href = img.src;
+                a.download = 'ar_qrcode.png';
+                a.click();
+                return;
+            }
+            const canvas = qrcodeDiv.querySelector('canvas');
+            if (canvas) {
+                const a = document.createElement('a');
+                a.href = canvas.toDataURL('image/png');
+                a.download = 'ar_qrcode.png';
+                a.click();
+                return;
+            }
+            alert('无法找到二维码图片以下载');
+        });
+    </script>
+
+    <hr>
+    <h3>打印建议</h3>
+    <p>打印时确保图样为正方形、无缩放变形，尺寸建议 10cm ~ 20cm。将打印件平放或竖立于良好光照下，手机摄像头对准图样中心并保持稳定。</p>
+
+</div>
+</body>
+</html>

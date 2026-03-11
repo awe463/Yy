@@ -1,0 +1,16 @@
+{
+  "name": "运动会五四节AR体验",
+  "short_name": "AR五四运动会",
+  "description": "融合运动会与五四青年节主题的增强现实体验",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1976d2",
+  "icons": [
+    {
+      "src": "https://img.icons8.com/color/96/000000/augmented-reality.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    }
+  ]
+}

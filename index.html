@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>运动会 & 五四青年节AR体验</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.4.0/dist/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-running"></i> 运动会 & 五四青年节AR体验</h1>
+            <p class="subtitle">融合体育精神与青年文化的增强现实互动</p >
+        </header>
+
+        <main>
+            <div class="intro-section">
+                <div class="intro-card">
+                    <h2><i class="fas fa-info-circle"></i> 项目介绍</h2>
+                    <p>本AR项目将校园运动会与五四青年节主题结合，通过增强现实技术，用户可以使用手机摄像头扫描特定图片，在现实世界中呈现3D动画内容。</p >
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-medal"></i>
+                            <h3>运动会元素</h3>
+                            <p>3D运动员模型、运动项目展示</p >
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-flag"></i>
+                            <h3>五四元素</h3>
+                            <p>五四旗帜、青年文化展示</p >
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>AR互动</h3>
+                            <p>扫描识别、交互式体验</p >
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ar-section">
+                <div class="instructions">
+                    <h2><i class="fas fa-camera"></i> AR体验指南</h2>
+                    <ol>
+                        <li>打印或显示下方的AR识别图</li>
+                        <li>点击下方按钮启动摄像头</li>
+                        <li>将摄像头对准识别图</li>
+                        <li>等待3D模型出现并与之互动</li>
+                    </ol>
+                    
+                    <div class="marker-container">
+                        <h3>AR识别图</h3>
+                        <div class="marker-img" id="marker">
+                            <div class="marker-content">
+                                <div class="marker-logo">五四</div>
+                                <div class="marker-logo">运动</div>
+                                <div class="marker-line"></div>
+                            </div>
+                        </div>
+                        <p>将此图打印或显示在屏幕上用于AR识别</p >
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="startAR" class="btn-primary">
+                            <i class="fas fa-play"></i> 启动AR体验
+                        </button>
+
+                        <button id="stopAR" class="btn-secondary" style="display:none;">
+                            <i class="fas fa-stop"></i> 停止AR
+                        </button>
+
+                        <button id="playCheer" class="btn-primary" style="background: linear-gradient(to right, #ffb347, #ffcc33);">
+                            <i class="fas fa-volume-up"></i> 播放加油音效
+                        </button>
+
+                        <a class="btn-primary" href="youth.html" style="text-decoration:none; display:inline-flex; align-items:center; gap:8px;">
+                            <i class="fas fa-book"></i> 五四运动介绍
+                        </a>
+
+                        <a class="btn-secondary" href="sports.html" style="text-decoration:none; display:inline-flex; align-items:center; gap:8px;">
+                            <i class="fas fa-heartbeat"></i> 运动会科普
+                        </a>
+                    </div>
+                </div>
+
+                <div class="ar-viewer">
+                    <div id="arScene"></div>
+                    <div class="demo-placeholder" id="demoPlaceholder">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <h3>AR体验区</h3>
+                        <p>点击"启动AR体验"按钮开始</p >
+                    </div>
+                </div>
+                </div>
+                <section class="ar-scene">
+                    <!-- 默认隐藏，点击按钮后显示 -->
+                    <div id="scene-wrap" class="hidden">
+                        <div class="ar-overlay">
+                            <div class="badge">AR 亮点：互动吉祥物</div>
+                            <div style="font-size:0.9rem; opacity:0.9">将摄像头对准标记 • 点击吉祥物触发动画</div>
+                        </div>
+                        <div class="ar-loader" id="arLoader" style="display:none;">
+                            <div class="spinner"></div>
+                            <div style="color:#fff; font-size:0.95rem">准备中...</div>
+                        </div>
+                        <a-scene embedded arjs='sourceType: webcam; debugUIEnabled: false;' id="aframeScene">
+                            <a-marker preset="hiro">
+                                <a-entity id="banner" position="0 0 0" rotation="0 0 0">
+                                    <a-plane position="0 0.35 0" width="1.8" height="0.7" material="color: #ff6b6b; opacity: 0.95" rotation="-90 0 0"></a-plane>
+                                    <a-text value="五四青年·运动会" align="center" color="#fff" position="0 0.5 0.22" width="2"></a-text>
+                                    <a-entity id="mascot" geometry="primitive: sphere; radius:0.18" material="color: #ffd166" position="0 0.9 0">
+                                    </a-entity>
+                                    <a-entity id="ribbon" geometry="primitive: torus; radius:0.28; radiusTubular:0.04" material="color:#1976d2" position="0 0.95 0" rotation="90 0 0"></a-entity>
+                                </a-entity>
+                            </a-marker>
+                            <a-entity camera></a-entity>
+                        </a-scene>
+                    </div>
+                </section>
+
+            <div class="demo-section">
+                <h2><i class="fas fa-desktop"></i> 3D模型预览</h2>
+                <div class="models-preview">
+                    <div class="model-card">
+                        <div class="model-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h3>跑步运动员</h3>
+                        <p>运动会主题3D模型</p >
+                    </div>
+                    <div class="model-card">
+                        <div class="model-icon">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <h3>五四旗帜</h3>
+                        <p>青年节主题3D模型</p >
+                    </div>
+                    <div class="model-card">
+                        <div class="model-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>奖杯</h3>
+                        <p>运动会奖项模型</p >
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>三创赛项目 - 运动会校园五四节同办AR体验 &copy; 2023</p >
+            <div class="tech-stack">
+                <span>技术栈: A-Frame | AR.js | JavaScript | HTML5 | CSS3</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 本地 cheer.mp3 可替换；若未提供则使用维基共享的替代音效 -->
+    <audio id="cheerAudio" src="./cheer.mp3" preload="auto">
+        <source src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Applause.ogg" type="audio/ogg">
+    </audio>
+    <script src="app.js"></script>
+</body>
+</html>
